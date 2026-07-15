@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>love-message</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: #ffffff; /* PURONG PUTI ANG BACKGROUND */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+            overflow: hidden;
+            font-family: 'Arial Black', sans-serif;
+        }
+
+        /* ANG PIPINDUTAN - NASA GITNA */
+        .click-area {
+            text-align: center;
+            cursor: pointer;
+            position: relative;
+            z-index: 10;
+        }
+
+        .click-text {
+            color: #ff1493; /* KULAY PINK NA SULAT */
+            font-size: 60px;
+            font-weight: bold;
+        }
+
+        /* VIDEO - WALANG PINDUTAN */
+        .video-container {
+            display: none;
+            width: 100vw;
+            height: 100vh;
+            position: absolute;
+            top: 0;
+            left: 0;
+            z-index: 20;
+            background: #000;
+        }
+
+        video {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            border: none;
+            outline: none;
+        }
+
+        /* PAG NAKA CLICK NA */
+        .show-video .click-area {
+            display: none;
+        }
+
+        .show-video .video-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+    </style>
+</head>
+<body>
+
+<div id="mainBox">
+    <!-- CLICK THIS LANG WALANG IBANG LAMAN -->
+    <div class="click-area" onclick="showVideo()">
+        <p class="click-text">CLICK THIS</p>
+    </div>
+
+    <!-- ANG VIDEO -->
+    <div class="video-container">
+        <video id="myVideo" autoplay loop playsinline>
+            <source src="video.mp4" type="video/mp4">
+        </video>
+    </div>
+</div>
+
+<script>
+    function showVideo() {
+        document.getElementById('mainBox').classList.add('show-video');
+        document.getElementById('myVideo').play();
+    }
+</script>
+
+</body>
+</html>
